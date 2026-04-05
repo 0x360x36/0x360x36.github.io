@@ -1,6 +1,6 @@
 body {
     margin: 0;
-    font-family: 'Consolas', monospace;
+    font-family: 'Doto', monospace;
     background-color: black;
     color: white;
 }
@@ -33,7 +33,12 @@ body {
     color: white;
     border: none;
     outline: none;
-    font-family: 'Consolas', monospace;
+    font-family: 'Doto', monospace;
+    font-size: inherit;
     flex: 1;
     width: 100%;
+}
+
+a {
+    color: white;
 }

@@ -3,15 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Benjamin Sepulveda — Security researcher and developer. Interactive terminal portfolio.">
+    <meta property="og:title" content="0x360x36 — Benjamin Sepulveda">
+    <meta property="og:description" content="Security researcher and developer. Interactive terminal portfolio.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <title>0x360x36</title>
+    <title>0x360x36 — Benjamin Sepulveda</title>
 </head>
 <body>
-    <div class="terminal-container">
-        <div class="terminal" id="terminal">
+    <main class="terminal-container">
+        <div class="terminal" id="terminal" role="log" aria-label="Interactive terminal" aria-live="polite">
             <span id="prompt-text"></span>
         </div>
-    </div>
+    </main>
     <script src="js/terminal.js"></script>
 </body>
 </html>
