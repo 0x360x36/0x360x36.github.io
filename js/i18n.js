@@ -21,7 +21,7 @@ window.I18N = {
         heroCv: 'Descargar CV (PDF)',
 
         workTitle: 'Proyectos Destacados',
-        workHint: 'Plataformas que diseñé, construí y desplegué — producto propio, clientes y herramientas internas en banca.',
+        workHint: 'Plataformas que diseñé, construí y desplegué — clientes y herramientas internas en banca.',
         role: 'Mi rol',
         context: 'Contexto',
 
