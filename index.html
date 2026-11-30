@@ -1,24 +1,362 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Benjamin Sepulveda — Security researcher and developer. Interactive terminal portfolio.">
-    <meta property="og:title" content="0x360x36 — Benjamin Sepulveda">
-    <meta property="og:description" content="Security researcher and developer. Interactive terminal portfolio.">
-    <meta property="og:type" content="website">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
-    <title>0x360x36 — Benjamin Sepulveda</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benjamín Sepúlveda — Ingeniero de Software | Full-Stack</title>
+<meta name="description" content="Ingeniero de Software | Full-Stack en Santiago, Chile. Python, TypeScript, React, PostgreSQL, AWS. Construyo plataformas de extremo a extremo.">
+<meta property="og:title" content="Benjamín Sepúlveda — Ingeniero de Software | Full-Stack">
+<meta property="og:description" content="Python, TypeScript, React, PostgreSQL y AWS. Plataformas de punta a punta, con seguridad de base.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0x360x36.github.io/">
+<meta property="og:image" content="https://0x360x36.github.io/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Benjamín Sepúlveda — Ingeniero de Software | Full-Stack, Santiago, Chile">
+<meta property="og:locale" content="es_CL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://0x360x36.github.io/">
+<meta name="theme-color" content="#ffffff" id="theme-color">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23000000'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='13' fill='%23ffffff' text-anchor='middle'%3E0x%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script>
+// Runs before first paint: saved choice, else the system preference.
+// Keep the key in sync with js/theme.js.
+(function () {
+    try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {}
+})();
+</script>
 </head>
-<body>
-    <main class="terminal-container">
-        <div class="terminal" id="terminal" role="log" aria-label="Interactive terminal" aria-live="polite">
-            <span id="prompt-text"></span>
+<body id="top">
+
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="#top">0x360x36</a>
+        <nav aria-label="Principal" data-i18n-aria="navLabel">
+            <a href="#work" data-i18n="navWork">Proyectos</a>
+            <a href="#experience" data-i18n="navExperience">Experiencia</a>
+            <a href="#stack">Stack</a>
+            <a href="#shell">Shell</a>
+            <a href="#contact" data-i18n="navContact">Contacto</a>
+        </nav>
+        <div class="tools">
+            <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="langLabel">
+                <button type="button" data-lang="es" aria-pressed="true">ES</button>
+                <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+            <button type="button" class="theme-btn" id="theme-toggle" aria-label="Tema oscuro">◐</button>
         </div>
-    </main>
-    <script src="js/terminal.js"></script>
+    </div>
+</header>
+
+<main id="main" class="wrap">
+
+    <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-name">
+        <p class="eyebrow" data-i18n="heroEyebrow">Ingeniero de Software | Full-Stack · Santiago, Chile</p>
+        <h1 id="hero-name">Benjamín Sepúlveda</h1>
+        <p class="lead" data-i18n="heroLead">
+            Construyo aplicaciones web de punta a punta: interfaces en React y
+            TypeScript, servicios en Python, modelado de datos en PostgreSQL y el despliegue
+            sobre AWS y Linux. Vengo de tres años de ingeniería de seguridad en banca y
+            cloud, así que la validación de entrada, el manejo de secretos y el hardening
+            según OWASP y CIS están en el código desde el principio.
+        </p>
+        <ul class="actions">
+            <li><a class="btn primary" href="#work" data-i18n="heroWork">Ver Proyectos</a></li>
+            <li><a class="btn" href="assets/Benjamin_Sepulveda_CV_es.pdf" download="Benjamin_Sepulveda_CV_es.pdf" data-i18n="heroCv" data-cv>Descargar CV (PDF)</a></li>
+            <li><a class="btn" href="https://github.com/0x360x36" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span></a></li>
+        </ul>
+    </section>
+
+    <!-- ── Work ─────────────────────────────────────────────────────────── -->
+    <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title"><span class="num">01</span><span data-i18n="workTitle">Proyectos Destacados</span></h2>
+        <p class="hint" data-i18n="workHint">Plataformas que diseñé, construí y desplegué — producto propio, clientes y herramientas internas en banca.</p>
+
+        <article class="project">
+            <div class="project-head">
+                <h3>ARPHY</h3>
+                <a class="live" href="https://arphy.cl" target="_blank" rel="noopener noreferrer">arphy.cl ↗</a>
+            </div>
+            <figure class="shot">
+                <figcaption class="shot-bar"><span class="dot" aria-hidden="true"></span>arphy.cl</figcaption>
+                <a href="https://arphy.cl" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/shots/arphy.webp" alt="Portada de arphy.cl: «La plaga, desde todos sus ángulos» sobre fondo crema, con una ficha del pulgón del cerezo a la derecha." width="1440" height="900" loading="lazy" decoding="async" data-i18n-alt="arphyAlt">
+                </a>
+            </figure>
+            <p class="tagline" data-i18n="arphyTagline">Capacitación agrícola en 3D: la plaga, desde todos sus ángulos.</p>
+            <p data-i18n="arphyDesc">
+                ARPHY convierte fichas de plagas y enfermedades en modelos 3D con puntos de
+                interés que la cuadrilla abre en el teléfono y reconoce en terreno. Detrás
+                hay un producto completo: sitio público, inicio de sesión y una app de fichas
+                y calendario donde cada organización ve solo los catálogos que contrató.
+            </p>
+            <ul class="bullets">
+                <li data-i18n="arphyB1"><strong>Producto, no una landing.</strong> Sitio público, inicio de sesión y app de fichas y calendario. ARPHY publica el contenido desde su panel y cada organización recibe solo los catálogos contratados; las cuentas las crea su administrador, sin registro abierto.</li>
+                <li data-i18n="arphyB2"><strong>La ficha, en 3D y en el teléfono.</strong> Modelos con puntos de interés numerados que abren identificación, ciclo y manejo, más el calendario de actividades de la organización. Se abre en el navegador, sin instalar nada.</li>
+                <li data-i18n="arphyB3"><strong>Entrega endurecida.</strong> CSP con nonce y <code>strict-dynamic</code>, HSTS con preload, <code>frame-ancestors 'none'</code>, <code>nosniff</code> y <code>Permissions-Policy</code>, más manifiesto e iconos para instalarla como aplicación.</li>
+            </ul>
+            <dl class="facts">
+                <div><dt data-i18n="role">Mi rol</dt><dd data-i18n="arphyRole">Ingeniero de software · producto, sitio público y app de fichas</dd></div>
+                <div><dt>Stack</dt><dd>Next.js · React · TypeScript · Supabase · Vercel</dd></div>
+                <div><dt data-i18n="context">Contexto</dt><dd data-i18n="arphyContext">Agrotecnología · Chile · 2026</dd></div>
+            </dl>
+        </article>
+
+        <article class="project">
+            <div class="project-head">
+                <h3>MycoNova</h3>
+                <a class="live" href="https://myconova.cl" target="_blank" rel="noopener noreferrer">myconova.cl ↗</a>
+            </div>
+            <figure class="shot">
+                <figcaption class="shot-bar"><span class="dot" aria-hidden="true"></span>myconova.cl</figcaption>
+                <a href="https://myconova.cl" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/shots/myconova.webp" alt="Portada de myconova.cl: «Revela lo que esconden tus raíces» sobre fondo oscuro, junto a una micrografía de raíz teñida con micorrizas." width="1440" height="900" loading="lazy" decoding="async" data-i18n-alt="mycoAlt">
+                </a>
+            </figure>
+            <p class="tagline" data-i18n="mycoTagline">Colonización micorrícica medida desde una fotografía.</p>
+            <p data-i18n="mycoDesc">
+                Contar arbúsculos, hifas y vesículas a ojo bajo el microscopio es lento y no
+                coincide entre dos técnicos. MycoNova toma una micrografía de raíz teñida y
+                devuelve un conteo por estructura, las coordenadas de cada detección y un
+                porcentaje de colonización: el mismo número, siempre.
+            </p>
+            <ul class="stats">
+                <li data-i18n="mycoS1"><b>73.5%</b><span>precisión de detección, validada en laboratorio</span></li>
+                <li data-i18n="mycoS2"><b>≈1.4 s</b><span>por imagen analizada</span></li>
+                <li data-i18n="mycoS3"><b>3</b><span>estructuras detectadas</span></li>
+            </ul>
+            <ul class="bullets">
+                <li data-i18n="mycoB1"><strong>Plataforma completa.</strong> Sitio público y panel de administración en Next.js y React, API en FastAPI con SQLAlchemy async y PostgreSQL.</li>
+                <li data-i18n="mycoB2"><strong>Pipeline de inferencia.</strong> PyTorch con U-Net++ (EfficientNet-B3) y SegFormer (MIT-B0) para segmentar arbúsculos, hifas y vesículas y calcular conteos y porcentaje de colonización.</li>
+                <li data-i18n="mycoB3"><strong>Entrenamiento.</strong> Etiquetado asistido con SAM, datasets COCO y aumento de datos.</li>
+                <li data-i18n="mycoB4"><strong>Reportes.</strong> Salidas en PDF, PNG y CSV, más informes generados con un LLM multimodal a partir de las imágenes y métricas del análisis.</li>
+                <li data-i18n="mycoB5"><strong>Auth y pagos.</strong> JWT con revocación, 2FA TOTP, rate limiting, Turnstile y pagos con Fintoc.</li>
+            </ul>
+            <dl class="facts">
+                <div><dt data-i18n="role">Mi rol</dt><dd data-i18n="mycoRole">Ingeniero de software · plataforma, pipeline de inferencia, despliegue</dd></div>
+                <div><dt>Stack</dt><dd>Python · PyTorch · FastAPI · Next.js · React · PostgreSQL · Docker</dd></div>
+                <div><dt data-i18n="context">Contexto</dt><dd data-i18n="mycoBacking">Investigación aplicada · tiempo parcial · Curicó, Chile</dd></div>
+            </dl>
+        </article>
+
+        <article class="project">
+            <div class="project-head">
+                <h3>AURORA</h3>
+                <a class="live" href="https://aurorasys.cl" target="_blank" rel="noopener noreferrer">aurorasys.cl ↗</a>
+            </div>
+            <figure class="shot">
+                <figcaption class="shot-bar"><span class="dot" aria-hidden="true"></span>aurorasys.cl</figcaption>
+                <a href="https://aurorasys.cl" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/shots/aurorasys.webp" alt="Portada de aurorasys.cl: fondo oscuro con el emblema de AURORA y el titular «Ciberseguridad con contexto real de tu negocio»." width="1440" height="900" loading="lazy" decoding="async" data-i18n-alt="aurAlt">
+                </a>
+            </figure>
+            <p class="tagline" data-i18n="aurTagline">Sitio corporativo de una consultora de ciberseguridad, en español e inglés.</p>
+            <p data-i18n="aurDesc">
+                El sitio completo: portada, página de servicios, formulario de contacto que
+                llega a un correo real, metadatos y datos estructurados para buscadores, y
+                cabeceras de seguridad configuradas en el borde. Los textos y las imágenes de
+                los tres tipos de servicio salen de archivos de traducción, así que agregar
+                una página o un idioma no obliga a tocar el marcado.
+            </p>
+            <ul class="bullets">
+                <li data-i18n="aurB1"><strong>Español e inglés desde el mismo código.</strong> El idioma vive en un contexto de React y se recuerda entre visitas, con el <code>lang</code> del documento actualizándose en cada cambio.</li>
+                <li data-i18n="aurB2"><strong>Contacto que no se puede abusar.</strong> El formulario pasa por Cloudflare Turnstile, tiene rate limit por IP en la ruta de API y envía por Resend; la clave nunca toca el navegador.</li>
+                <li data-i18n="aurB3"><strong>Seguridad en la entrega.</strong> CSP, HSTS con preload, <code>X-Frame-Options</code>, <code>nosniff</code> y <code>Permissions-Policy</code> en las cabeceras de Next, más JSON-LD de organización y breadcrumbs.</li>
+            </ul>
+            <dl class="facts">
+                <div><dt data-i18n="role">Mi rol</dt><dd data-i18n="aurRole">Diseño y desarrollo del sitio, integraciones y despliegue</dd></div>
+                <div><dt>Stack</dt><dd>Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Resend · Turnstile</dd></div>
+                <div><dt data-i18n="context">Contexto</dt><dd data-i18n="aurContext">Consultora de ciberseguridad · Santiago, Chile</dd></div>
+            </dl>
+        </article>
+
+        <article class="project">
+            <div class="project-head">
+                <h3 data-i18n="tiTitle">Suite de automatización de inteligencia de amenazas</h3>
+                <span class="live" data-i18n="tiLive">interna · banca</span>
+            </div>
+            <p class="tagline" data-i18n="tiTagline">Del feed de amenazas al informe ejecutivo, sin trabajo manual.</p>
+            <p data-i18n="tiDesc">
+                Herramientas en Python que enriquecen indicadores de amenaza (IPs, dominios,
+                hashes) desde APIs públicas y scrapers propios, con almacenamiento en
+                PostgreSQL y ejecución programada en AWS. Sobre eso corren las métricas de
+                vulnerabilidades y los informes ejecutivos que revisa el cliente bancario
+                cada semana.
+            </p>
+            <ul class="bullets">
+                <li data-i18n="tiB1"><strong>~35% menos trabajo manual</strong> para los analistas del equipo de inteligencia de amenazas.</li>
+                <li data-i18n="tiB2"><strong>~50% menos tiempo de preparación de informes</strong> con pipelines que generan métricas e informes ejecutivos.</li>
+                <li data-i18n="tiB3"><strong>Hardening sobre hallazgos.</strong> Evaluación contra OWASP Top 10, análisis con Semgrep y SBOM (Syft y Grype), traducido en lineamientos para desarrollo e infraestructura.</li>
+            </ul>
+            <dl class="facts">
+                <div><dt data-i18n="role">Mi rol</dt><dd data-i18n="tiRole">Herramientas, pipelines y reportería</dd></div>
+                <div><dt>Stack</dt><dd>Python · PostgreSQL · AWS · Qualys · Semgrep</dd></div>
+                <div><dt data-i18n="context">Contexto</dt><dd data-i18n="tiContext">Cliente bancario · no pública, sin link</dd></div>
+            </dl>
+        </article>
+
+        <article class="project">
+            <div class="project-head">
+                <h3 data-i18n="payTitle">Integraciones de pago — Webpay Plus y Fintoc</h3>
+                <a class="live" href="https://github.com/0x360x36" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+            <p class="tagline" data-i18n="payTagline">Checkout chileno de punta a punta, con el proveedor detrás de una capa propia.</p>
+            <p data-i18n="payDesc">
+                Aplicación full-stack en React y TypeScript con flujo de pago nativo de
+                Transbank para un cliente minorista: carrito, creación de la transacción,
+                callback de confirmación y estados de error.
+            </p>
+            <ul class="bullets">
+                <li data-i18n="payB1"><strong>El flujo completo.</strong> Creación de transacción, callbacks y webhooks de confirmación, conciliación de estados y reintentos.</li>
+                <li data-i18n="payB2"><strong>Cambiar de proveedor no cuesta el checkout.</strong> Todo vive detrás de una capa de abstracción propia, así que reemplazar la pasarela no obliga a reescribir la pantalla de pago.</li>
+            </ul>
+            <dl class="facts">
+                <div><dt data-i18n="role">Mi rol</dt><dd data-i18n="payRole">Desarrollo full-stack y despliegue</dd></div>
+                <div><dt>Stack</dt><dd>React · TypeScript · Tailwind CSS · Node.js · Transbank · Fintoc</dd></div>
+                <div><dt data-i18n="context">Contexto</dt><dd data-i18n="payContext">Cliente minorista chileno · 2025</dd></div>
+            </dl>
+        </article>
+    </section>
+
+    <!-- ── Experience ───────────────────────────────────────────────────── -->
+    <section id="experience" aria-labelledby="exp-title">
+        <h2 id="exp-title"><span class="num">02</span><span data-i18n="expTitle">Experiencia</span></h2>
+
+        <ol class="timeline">
+            <li>
+                <p class="when" data-i18n="when1">2026 — hoy</p>
+                <h3 data-i18n="job1">Ingeniero de Ciberseguridad · CIBERNEX</h3>
+                <p class="where" data-i18n="whereCibernex">Santiago, Chile · Inteligencia de Amenazas</p>
+                <p data-i18n="exp1">Funcionalidades nuevas para la plataforma interna de inteligencia de amenazas, del frontend a los endpoints y consultas de datos. Pipelines de APIs y scraping que generan métricas de vulnerabilidades e informes ejecutivos, y descubrimiento proactivo de vulnerabilidades en cloud y on-premise de un cliente bancario.</p>
+                <p class="tags"><span>Python</span><span>Rust</span><span>PostgreSQL</span><span>AWS</span><span>Azure</span><span>Qualys</span></p>
+            </li>
+            <li>
+                <p class="when" data-i18n="when2">2026 — hoy</p>
+                <h3 data-i18n="job2">Ingeniero de Software · MycoNova</h3>
+                <p class="where" data-i18n="whereMyco">Curicó, Chile · tiempo parcial</p>
+                <p data-i18n="exp2">Plataforma de punta a punta: sitio público y panel de administración en Next.js y React, API en FastAPI con SQLAlchemy async y PostgreSQL, y el pipeline de inferencia en PyTorch que segmenta arbúsculos, hifas y vesículas.</p>
+                <p class="tags"><span>Python</span><span>PyTorch</span><span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span><span>Docker</span></p>
+            </li>
+            <li>
+                <p class="when" data-i18n="when3">2025 — hoy</p>
+                <h3 data-i18n="job3">Desarrollador de Software</h3>
+                <p class="where" data-i18n="whereFreelance">Freelance · Santiago, Chile</p>
+                <p data-i18n="exp3">Aplicaciones web para clientes en React, TypeScript y Node.js, con pasarelas de pago (Transbank Webpay Plus y Fintoc) integradas sobre desarrollo seguro: autenticación, validación de entrada y manejo de secretos.</p>
+                <p class="tags"><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Node.js</span><span>Rust</span></p>
+            </li>
+            <li>
+                <p class="when" data-i18n="whenShared">2023 — 2026</p>
+                <h3 data-i18n="job0">Ingeniero de Ciberseguridad · NOUS Chile</h3>
+                <p class="where" data-i18n="whereNous">Equipo de Inteligencia de Amenazas</p>
+                <p data-i18n="exp0">Desarrollé y mantuve herramientas en Python para enriquecimiento de inteligencia, seguimiento de exploits y correlación de incidentes, que sacaron ~35% del esfuerzo manual de los analistas. Evaluación de vulnerabilidades de capa aplicativa contra OWASP Top 10, con Semgrep y SBOM.</p>
+                <p class="tags"><span>Python</span><span>JavaScript</span><span>PostgreSQL</span><span>AWS</span><span>Linux</span></p>
+            </li>
+            <li>
+                <p class="when">2023</p>
+                <h3 data-i18n="job5">Administrador de Redes</h3>
+                <p class="where">Escuela Arcoiris, Lumaco</p>
+                <p data-i18n="exp5">Diseñé y desplegué una topología WAN/LAN completa para una escuela rural, dando acceso a internet confiable a estudiantes y personal por primera vez.</p>
+                <p class="tags"><span>Cisco</span><span>WAN</span><span>Python</span></p>
+            </li>
+        </ol>
+
+        <div class="edu">
+            <div>
+                <h3 data-i18n="edu1">Ingeniería en Conectividad y Redes</h3>
+                <p>DUOC UC, Santiago · 2020 — 2023</p>
+            </div>
+            <div>
+                <h3 data-i18n="certs">Certificaciones</h3>
+                <p>Cisco DevNet Associate · Azure Fundamentals (AZ-900)</p>
+                <p data-i18n="edu2">Certificado Profesional Google Cybersecurity · Coursera, 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Stack ────────────────────────────────────────────────────────── -->
+    <section id="stack" aria-labelledby="stack-title">
+        <h2 id="stack-title"><span class="num">03</span>Stack</h2>
+
+        <div class="stack">
+            <div>
+                <h3 data-i18n="stackLang">Lenguajes</h3>
+                <p data-i18n="stackLangV">Python · TypeScript · JavaScript (ES6+) · Rust · SQL</p>
+            </div>
+            <div>
+                <h3 data-i18n="stackFront">Frameworks y web</h3>
+                <p data-i18n="stackFrontV">React · Next.js · Node.js · FastAPI · Tailwind CSS · diseño adaptable</p>
+            </div>
+            <div>
+                <h3 data-i18n="stackBack">Datos y APIs</h3>
+                <p data-i18n="stackBackV">Diseño e integración de APIs REST · PostgreSQL · SQLAlchemy · web scraping · modelado y consultas</p>
+            </div>
+            <div>
+                <h3 data-i18n="stackPay">Medios de pago</h3>
+                <p data-i18n="stackPayV">Transbank Webpay Plus · Fintoc (transacciones, callbacks, webhooks, conciliación)</p>
+            </div>
+            <div>
+                <h3 data-i18n="stackSec">Seguridad</h3>
+                <p data-i18n="stackSecV">OWASP Top 10 y API Security Top 10 · CIS · NIST · ISO 27001 · Qualys · Semgrep · Syft/Grype · priorización por CVSS</p>
+            </div>
+            <div>
+                <h3 data-i18n="stackCloud">Infraestructura</h3>
+                <p data-i18n="stackCloudV">Git · Docker · Linux (Kali, Ubuntu) · AWS · Azure · Google Cloud (fundamentos) · Wazuh (SIEM/HIDS)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Shell ────────────────────────────────────────────────────────── -->
+    <section id="shell" aria-labelledby="shell-title">
+        <h2 id="shell-title"><span class="num">04</span>Shell</h2>
+        <p class="hint" data-i18n="shellHint">
+            El mismo contenido, con menos scroll. Búsquedas reales de DNS, RDAP, certificados
+            y CVE corren en tu navegador: nada pasa por mi servidor, porque no hay servidor.
+        </p>
+
+        <div class="console">
+            <div class="console-bar"><span class="dot"></span> guest@0x360x36 — bash</div>
+            <div class="terminal" id="terminal">
+                <div class="terminal-log" id="terminal-log" role="log" aria-label="Terminal interactiva" data-i18n-aria="termLabel" aria-live="polite"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Contact ──────────────────────────────────────────────────────── -->
+    <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title"><span class="num">05</span><span data-i18n="contactTitle">Contacto</span></h2>
+        <p class="lead" data-i18n="contactLead">
+            Abierto a roles de full-stack y de ingeniería de producto. La vía más rápida es
+            un correo con el problema que quieres resolver.
+        </p>
+        <ul class="actions">
+            <li><a class="btn primary" href="mailto:alonsso008@gmail.com">alonsso008@gmail.com</a></li>
+            <li><a class="btn" href="https://www.linkedin.com/in/nimajnebs/" target="_blank" rel="noopener noreferrer">LinkedIn<span aria-hidden="true"> ↗</span></a></li>
+            <li><a class="btn" href="https://github.com/0x360x36" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span></a></li>
+            <li><a class="btn" href="assets/Benjamin_Sepulveda_CV_es.pdf" download="Benjamin_Sepulveda_CV_es.pdf" data-cv>CV (PDF)</a></li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="foot">
+    <div class="wrap">
+        <p>Benjamín Sepúlveda · Santiago, Chile</p>
+        <p data-i18n="footNote">HTML, CSS y JavaScript escritos a mano. Sin framework.</p>
+    </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/terminal.js"></script>
 </body>
 </html>
