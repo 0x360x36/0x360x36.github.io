@@ -15,4 +15,16 @@ trap 'rm -f vulnerabilities/index.json' EXIT
 
 PORT="${1:-8000}"
 echo "dev: http://localhost:$PORT"
-python3 -m http.server "$PORT" --bind 127.0.0.1
+python3 - "$PORT" <<'PY'
+import http.server, sys
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def send_error(self, code, message=None, explain=None):
+        # Mirror GitHub Pages: pretty /vulnerabilities/<id> URLs fall back to 404.html.
+        if code == 404 and self.path.split('?', 1)[0].startswith('/vulnerabilities/'):
+            self.path = '/404.html'
+            return self.do_GET()
+        return super().send_error(code, message, explain)
+
+http.server.ThreadingHTTPServer(('127.0.0.1', int(sys.argv[1])), Handler).serve_forever()
+PY

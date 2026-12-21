@@ -1,5 +1,6 @@
-// Search page for /vulnerabilities. Entries are the .md files in that folder
-// (e.g. CVE-2018-4878.md), discovered through the GitHub API on the live site.
+// Search page and entry pages for /vulnerabilities. Entries are the .md files in
+// that folder (e.g. CVE-2018-4878.md), discovered through the GitHub API on the
+// live site; each entry lives at /vulnerabilities/<id>.
 // Optional front matter: title, severity, cvss, published, tags, description.
 (function (root) {
     'use strict';
@@ -214,6 +215,21 @@
         return /\.md$/i.test(name) && !/^readme\.md$/i.test(name);
     }
 
+    function decodePart(value) {
+        try { return decodeURIComponent(value); } catch (e) { return value; }
+    }
+
+    // Entry id requested by a pretty path (/vulnerabilities/<id>) or by the
+    // query the 404 fallback uses (?cve=<id>).
+    function requestedId(pathname, search) {
+        const query = String(search || '').match(/[?&]cve=([^&]*)/);
+        if (query) return decodePart(query[1].replace(/\+/g, ' ')).trim();
+        const match = String(pathname || '').match(/\/vulnerabilities\/([^/]+)\/?$/i);
+        if (!match) return '';
+        const id = decodePart(match[1]).trim();
+        return /^index(\.html)?$/i.test(id) ? '' : id;
+    }
+
     async function listFiles() {
         const local = ['localhost', '127.0.0.1', ''].includes(location.hostname);
         if (local) {
@@ -291,71 +307,86 @@
         const status = document.getElementById('vuln-status');
         const retry = document.getElementById('vuln-retry');
         const form = document.getElementById('vuln-search-form');
+        const back = document.getElementById('vuln-back');
         if (!list || !input || !status || !retry) return;
 
         let items = [];
+        const requested = requestedId(location.pathname, location.search);
+
+        function entryMeta(item) {
+            const top = document.createElement('span');
+            top.className = 'vuln-top';
+            const id = document.createElement('span');
+            id.className = 'vuln-id';
+            id.textContent = item.id;
+            top.append(id);
+            if (item.badge) {
+                const badge = document.createElement('span');
+                badge.className = 'vuln-badge';
+                badge.dataset.level = item.level;
+                badge.textContent = item.badge;
+                top.append(badge);
+            }
+            if (item.date) {
+                const date = document.createElement('span');
+                date.className = 'vuln-date';
+                date.textContent = item.date;
+                top.append(date);
+            }
+            return top;
+        }
+
+        function entryTags(item) {
+            const tags = document.createElement('span');
+            tags.className = 'vuln-tags';
+            item.tags.forEach(tag => {
+                const chip = document.createElement('span');
+                chip.textContent = tag;
+                tags.append(chip);
+            });
+            return tags;
+        }
 
         function renderList() {
             list.replaceChildren();
             items.forEach(item => {
-                const article = document.createElement('article');
-                article.className = 'vuln-card';
-
-                const details = document.createElement('details');
-                const summary = document.createElement('summary');
-
-                const top = document.createElement('span');
-                top.className = 'vuln-top';
-                const id = document.createElement('span');
-                id.className = 'vuln-id';
-                id.textContent = item.id;
-                top.append(id);
-                if (item.badge) {
-                    const badge = document.createElement('span');
-                    badge.className = 'vuln-badge';
-                    badge.dataset.level = item.level;
-                    badge.textContent = item.badge;
-                    top.append(badge);
-                }
-                if (item.date) {
-                    const date = document.createElement('span');
-                    date.className = 'vuln-date';
-                    date.textContent = item.date;
-                    top.append(date);
-                }
+                const card = document.createElement('a');
+                card.className = 'vuln-card';
+                card.href = './' + encodeURIComponent(item.id);
 
                 const title = document.createElement('span');
                 title.className = 'vuln-title';
                 title.textContent = item.title;
 
-                summary.append(top, title);
+                card.append(entryMeta(item), title);
                 if (item.excerpt) {
                     const excerpt = document.createElement('span');
                     excerpt.className = 'vuln-excerpt';
                     excerpt.textContent = item.excerpt;
-                    summary.append(excerpt);
+                    card.append(excerpt);
                 }
-                if (item.tags.length) {
-                    const tags = document.createElement('span');
-                    tags.className = 'vuln-tags';
-                    item.tags.forEach(tag => {
-                        const chip = document.createElement('span');
-                        chip.textContent = tag;
-                        tags.append(chip);
-                    });
-                    summary.append(tags);
-                }
-
-                const body = document.createElement('div');
-                body.className = 'vuln-body';
-                // renderMarkdown escapes raw HTML and rejects unsafe link schemes.
-                body.innerHTML = renderMarkdown(item.body);
-
-                details.append(summary, body);
-                article.append(details);
-                item.el = article;
-                list.append(article);
+                if (item.tags.length) card.append(entryTags(item));
+                item.el = card;
+                list.append(card);
             });
+        }
+
+        function renderDetail(item) {
+            const article = document.createElement('article');
+            article.className = 'vuln-detail';
+            const head = document.createElement('header');
+            head.className = 'vuln-detail-head';
+            const title = document.createElement('h2');
+            title.className = 'vuln-detail-title';
+            title.textContent = item.title;
+            head.append(entryMeta(item), title);
+            if (item.tags.length) head.append(entryTags(item));
+            const body = document.createElement('div');
+            body.className = 'vuln-body';
+            // renderMarkdown escapes raw HTML and rejects unsafe link schemes.
+            body.innerHTML = renderMarkdown(item.body);
+            article.append(head, body);
+            list.replaceChildren(article);
         }
 
         function applyFilter() {
@@ -383,6 +414,21 @@
             list.replaceChildren();
             try {
                 items = sortItems(await loadEntries());
+                if (requested) {
+                    if (back) back.hidden = false;
+                    if (form) form.hidden = true;
+                    const item = items.find(entry => normalize(entry.id) === normalize(requested));
+                    if (!item) {
+                        status.textContent = `No se encontró la vulnerabilidad «${requested}».`;
+                        return;
+                    }
+                    renderDetail(item);
+                    document.title = `${item.id} — Vulnerabilidades — 0x360x36`;
+                    status.textContent = '';
+                    // Give the entry its clean URL once it resolves.
+                    try { history.replaceState(null, '', './' + encodeURIComponent(item.id)); } catch (e) {}
+                    return;
+                }
                 renderList();
                 if (!items.length) {
                     status.textContent = 'Todavía no hay vulnerabilidades en el repositorio.';
@@ -410,7 +456,7 @@
         load();
     }
 
-    root.VulnSearch = { normalize, parseDoc, renderMarkdown, matchesQuery, sortItems, isEntryName };
+    root.VulnSearch = { normalize, parseDoc, renderMarkdown, matchesQuery, sortItems, isEntryName, requestedId };
 
     if (typeof document !== 'undefined') {
         document.addEventListener('DOMContentLoaded', () => {
