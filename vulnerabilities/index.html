@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vulnerabilidades — 0x360x36</title>
+<meta name="description" content="Buscador de vulnerabilidades documentadas en el repositorio.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff" id="theme-color">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23000000'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='13' fill='%23ffffff' text-anchor='middle'%3E0x%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/vulnerabilities.css">
+<script>
+// Runs before first paint: saved choice, else the system preference.
+// Keep the key in sync with js/theme.js.
+(function () {
+    try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="../">0x360x36</a>
+        <div class="tools">
+            <button type="button" class="theme-btn" id="theme-toggle" aria-label="Cambiar a tema oscuro">◐</button>
+        </div>
+    </div>
+</header>
+
+<main id="main" class="wrap">
+    <section class="vuln-section" aria-labelledby="vuln-title">
+        <p class="eyebrow">/vulnerabilities</p>
+        <h1 id="vuln-title">Vulnerabilidades</h1>
+        <p class="lead">Notas y análisis de vulnerabilidades cargados desde el repositorio.</p>
+
+        <form class="vuln-search" id="vuln-search-form" role="search">
+            <input id="vuln-query" type="search" name="q" aria-label="Buscar vulnerabilidades" placeholder="Buscar por CVE, producto, severidad o etiqueta…" autocomplete="off" spellcheck="false">
+        </form>
+
+        <p class="vuln-status" id="vuln-status" role="status" aria-live="polite">Cargando vulnerabilidades…</p>
+        <noscript><p class="vuln-status">Necesitas JavaScript para buscar en las vulnerabilidades.</p></noscript>
+
+        <div class="vuln-list" id="vuln-list"></div>
+        <button type="button" class="btn vuln-retry" id="vuln-retry" hidden>Reintentar</button>
+    </section>
+</main>
+
+<footer class="foot">
+    <div class="wrap">
+        <p>Benjamín Sepúlveda · Santiago, Chile</p>
+        <p>Archivos <code>.md</code> del repositorio.</p>
+    </div>
+</footer>
+
+<script src="../js/vulnerabilities.js"></script>
+</body>
+</html>
