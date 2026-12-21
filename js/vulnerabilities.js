@@ -352,7 +352,7 @@
             items.forEach(item => {
                 const card = document.createElement('a');
                 card.className = 'vuln-card';
-                card.href = './' + encodeURIComponent(item.id);
+                card.href = './?cve=' + encodeURIComponent(item.id);
 
                 const title = document.createElement('span');
                 title.className = 'vuln-title';
