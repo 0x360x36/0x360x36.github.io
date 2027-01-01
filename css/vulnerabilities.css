@@ -4,7 +4,17 @@
 .vuln-section h1 { margin-bottom: 10px; }
 .vuln-section .lead { margin-bottom: 24px; }
 
-.vuln-search { margin: 0 0 14px; }
+.vuln-search { margin: 0 0 14px; display: grid; gap: 10px; }
+.vuln-filters { display: flex; gap: 10px; flex-wrap: wrap; }
+.vuln-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 170px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+}
 
 .vuln-search input {
     width: 100%;

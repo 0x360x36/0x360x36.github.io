@@ -98,6 +98,8 @@
             level: level || 'unknown',
             badge,
             date: String(meta.published || meta.date || ''),
+            updated: String(meta.updated || meta.published || meta.date || ''),
+            updatedAt: '',
             haystack
         };
     }
@@ -204,9 +206,43 @@
         return tokens.every(token => item.haystack.includes(token));
     }
 
+    function pad2(value) {
+        return String(value).padStart(2, '0');
+    }
+
+    // Precise last-update time when known (git commit), else the front matter date.
+    function formatStamp(value, withTime) {
+        const text = String(value || '').trim();
+        if (!text) return '';
+        if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+        const date = new Date(text);
+        if (Number.isNaN(date.getTime())) return text;
+        const day = `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+        return withTime ? `${day} ${pad2(date.getHours())}:${pad2(date.getMinutes())}` : day;
+    }
+
+    function updatedStamp(item) {
+        return item.updatedAt || item.updated || item.date || '';
+    }
+
+    function updatedTime(item) {
+        const value = updatedStamp(item);
+        if (!value) return 0;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return Date.parse(value + 'T00:00:00Z');
+        const time = Date.parse(value);
+        return Number.isFinite(time) ? time : 0;
+    }
+
+    function matchesDate(item, from, to) {
+        if (!from && !to) return true;
+        const day = formatStamp(updatedStamp(item), false);
+        if (!day) return false;
+        return (!from || day >= from) && (!to || day <= to);
+    }
+
     function sortItems(items) {
         return items.sort((a, b) =>
-            (b.date || '').localeCompare(a.date || '') ||
+            updatedTime(b) - updatedTime(a) ||
             b.id.localeCompare(a.id, undefined, { numeric: true, sensitivity: 'base' })
         );
     }
@@ -239,10 +275,14 @@
                 if (res.ok) {
                     const names = await res.json();
                     if (Array.isArray(names)) {
-                        return names.filter(isEntryName).map(name => ({
-                            name,
-                            url: './' + encodeURIComponent(name)
-                        }));
+                        return names
+                            .map(entry => typeof entry === 'string' ? { name: entry } : entry)
+                            .filter(entry => entry && isEntryName(entry.name))
+                            .map(entry => ({
+                                name: entry.name,
+                                url: './' + encodeURIComponent(entry.name),
+                                updatedAt: entry.updatedAt || ''
+                            }));
                     }
                 }
             } catch (e) {}
@@ -256,17 +296,53 @@
             .filter(entry => entry.type === 'file' && isEntryName(entry.name))
             .map(entry => ({
                 name: entry.name,
-                url: entry.download_url || `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${DIR}/${encodeURIComponent(entry.name)}`
+                url: entry.download_url || `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${DIR}/${encodeURIComponent(entry.name)}`,
+                sha: entry.sha || ''
             }));
+    }
+
+    function readTimeCache() {
+        try { return JSON.parse(localStorage.getItem('vuln-updated') || '{}') || {}; } catch { return {}; }
+    }
+
+    function writeTimeCache(cache) {
+        try { localStorage.setItem('vuln-updated', JSON.stringify(cache)); } catch {}
+    }
+
+    // shortcut: one commits API call per uncached file (cached by blob sha in localStorage); move to a build step if rate limits bite.
+    async function resolveUpdatedAt(file, cache) {
+        if (file.updatedAt) return file.updatedAt;
+        if (file.sha && cache[file.sha]) return cache[file.sha];
+        const path = encodeURIComponent(`${DIR}/${file.name}`);
+        const res = await fetch(`https://api.github.com/repos/${REPO}/commits?path=${path}&per_page=1`, {
+            headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error(`GitHub API commits: ${res.status}`);
+        const payload = await res.json();
+        const commit = Array.isArray(payload) && payload[0] && payload[0].commit;
+        const stamp = commit ? (commit.committer?.date || commit.author?.date || '') : '';
+        if (!stamp) throw new Error(`No commit for ${file.name}`);
+        if (file.sha) cache[file.sha] = stamp;
+        return stamp;
     }
 
     async function loadEntries() {
         const files = await listFiles();
+        const cache = readTimeCache();
         const settled = await Promise.allSettled(files.map(async file => {
-            const res = await fetch(file.url, { cache: 'no-cache' });
+            const [res, stamp] = await Promise.all([
+                fetch(file.url, { cache: 'no-cache' }),
+                resolveUpdatedAt(file, cache).catch(err => {
+                    console.error('Updated time skipped:', err);
+                    return '';
+                })
+            ]);
             if (!res.ok) throw new Error(`${file.name}: ${res.status}`);
-            return parseDoc(file.name, await res.text());
+            const entry = parseDoc(file.name, await res.text());
+            if (stamp) entry.updatedAt = stamp;
+            return entry;
         }));
+        writeTimeCache(cache);
         const entries = [];
         settled.forEach(result => {
             if (result.status === 'fulfilled') entries.push(result.value);
@@ -307,6 +383,8 @@
         const status = document.getElementById('vuln-status');
         const retry = document.getElementById('vuln-retry');
         const form = document.getElementById('vuln-search-form');
+        const fromInput = document.getElementById('vuln-from');
+        const toInput = document.getElementById('vuln-to');
         const back = document.getElementById('vuln-back');
         if (!list || !input || !status || !retry) return;
 
@@ -327,10 +405,12 @@
                 badge.textContent = item.badge;
                 top.append(badge);
             }
-            if (item.date) {
+            const stamp = updatedStamp(item);
+            if (stamp) {
                 const date = document.createElement('span');
                 date.className = 'vuln-date';
-                date.textContent = item.date;
+                date.textContent = formatStamp(stamp, true);
+                date.title = 'Última actualización';
                 top.append(date);
             }
             return top;
@@ -391,18 +471,21 @@
 
         function applyFilter() {
             const query = input.value;
+            const from = fromInput ? fromInput.value : '';
+            const to = toInput ? toInput.value : '';
+            const filtering = Boolean(query.trim() || from || to);
             let visible = 0;
             items.forEach(item => {
-                const show = matchesQuery(item, query);
+                const show = matchesQuery(item, query) && matchesDate(item, from, to);
                 item.el.hidden = !show;
                 if (show) visible++;
             });
             const total = items.length;
             if (!total) return;
-            if (!query.trim()) {
+            if (!filtering) {
                 status.textContent = `${total} vulnerabilidad${total === 1 ? '' : 'es'} en el repositorio.`;
             } else if (!visible) {
-                status.textContent = `Sin resultados para «${query.trim()}».`;
+                status.textContent = 'Sin resultados para los filtros.';
             } else {
                 status.textContent = `Mostrando ${visible} de ${total} vulnerabilidad${total === 1 ? '' : 'es'}.`;
             }
@@ -444,6 +527,8 @@
         }
 
         input.addEventListener('input', applyFilter);
+        if (fromInput) fromInput.addEventListener('input', applyFilter);
+        if (toInput) toInput.addEventListener('input', applyFilter);
         if (form) form.addEventListener('submit', event => event.preventDefault());
         retry.addEventListener('click', load);
         document.addEventListener('keydown', event => {
@@ -456,7 +541,7 @@
         load();
     }
 
-    root.VulnSearch = { normalize, parseDoc, renderMarkdown, matchesQuery, sortItems, isEntryName, requestedId };
+    root.VulnSearch = { normalize, parseDoc, renderMarkdown, matchesQuery, matchesDate, sortItems, isEntryName, requestedId, formatStamp, updatedTime };
 
     if (typeof document !== 'undefined') {
         document.addEventListener('DOMContentLoaded', () => {

@@ -108,8 +108,8 @@ boletín del fabricante, GHSA, parche/commit, PoC, registro de incidentes).
 | `severity` | Sí | `critical`, `high`, `medium` o `low`. Si falta, se deriva de `cvss`. |
 | `vectorstring` | Sí | Vector CVSS, por ejemplo `CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H`. |
 | `cvss` | Sí | Puntaje numérico entre `0.0` y `10.0`; se muestra junto a la severidad. |
-| `published` | Sí | Fecha de publicación en formato `YYYY-MM-DD`; se muestra en la tarjeta y se usa para ordenar. |
-| `updated` | Sí | Fecha de la última actualización del archivo en formato `YYYY-MM-DD`. Actualízala cada vez que edites la entrada. |
+| `published` | Sí | Fecha de publicación en formato `YYYY-MM-DD`. |
+| `updated` | Sí | Fecha de la última actualización del archivo en formato `YYYY-MM-DD`. Actualízala cada vez que edites la entrada; se usa para ordenar (más reciente primero) y filtrar por fecha. La hora mostrada sale del último commit del archivo. |
 | `tags` | Recomendado | Lista `[a, b]` o valores separados por coma. |
 | `description` | Opcional | Resumen mostrado en la tarjeta; si falta, se usa el primer párrafo del cuerpo. |
 

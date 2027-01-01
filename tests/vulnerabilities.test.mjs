@@ -5,17 +5,18 @@ import vm from 'node:vm';
 
 const context = { window: {}, console };
 vm.runInNewContext(readFileSync(new URL('../js/vulnerabilities.js', import.meta.url), 'utf8'), context);
-const { parseDoc, renderMarkdown, matchesQuery, isEntryName, requestedId } = context.window.VulnSearch;
+const { parseDoc, renderMarkdown, matchesQuery, matchesDate, sortItems, isEntryName, requestedId, formatStamp } = context.window.VulnSearch;
 
 const sample = parseDoc('CVE-2018-4878.md', readFileSync(new URL('../vulnerabilities/CVE-2018-4878.md', import.meta.url), 'utf8'));
 assert.equal(sample.id, 'CVE-2018-4878');
 assert.equal(sample.title, 'Adobe Flash Player — use-after-free en Primetime SDK');
 assert.equal(sample.level, 'high');
 assert.equal(sample.badge, 'HIGH · 7.8');
-assert.equal(Array.from(sample.tags).join(','), 'flash,use-after-free,lazarus,rce');
+assert.equal(Array.from(sample.tags).join(','), 'flash,use-after-free,apt37,rce,cwe-416');
 assert.equal(sample.date, '2018-02-06');
+assert.equal(sample.updated, '2027-01-01');
 assert.match(sample.excerpt, /use-after-free/);
-assert.equal(matchesQuery(sample, 'flash lazarus'), true);
+assert.equal(matchesQuery(sample, 'flash apt37'), true);
 assert.equal(matchesQuery(sample, 'FLASH  7.8'), true);
 assert.equal(matchesQuery(sample, 'inexistente-xyz'), false);
 
@@ -24,6 +25,28 @@ assert.equal(bare.title, 'Log4Shell');
 assert.equal(bare.level, 'unknown');
 assert.equal(bare.badge, '');
 assert.equal(bare.excerpt, 'Primer párrafo.');
+assert.equal(bare.updated, '');
+
+// Default order: most recently updated first, not published.
+const dated = parseDoc('CVE-2020-0001.md', '---\npublished: 2020-01-01\nupdated: 2026-01-01\n---\n# A\n');
+const recent = parseDoc('CVE-2019-0002.md', '---\npublished: 2019-01-01\nupdated: 2026-03-01\n---\n# B\n');
+const middle = parseDoc('CVE-2021-0003.md', '---\nupdated: 2026-02-01\n---\n# C\n');
+assert.deepEqual(sortItems([dated, recent, middle]).map(item => item.id), ['CVE-2019-0002', 'CVE-2021-0003', 'CVE-2020-0001']);
+
+// A precise commit timestamp wins over the date-only front matter.
+middle.updatedAt = '2026-02-01T10:00:00Z';
+dated.updatedAt = '2026-02-01T12:00:00Z';
+assert.deepEqual(sortItems([middle, dated]).map(item => item.id), ['CVE-2020-0001', 'CVE-2021-0003']);
+
+assert.equal(matchesDate(dated, '', ''), true);
+assert.equal(matchesDate(dated, '2026-02-01', ''), true);
+assert.equal(matchesDate(dated, '', '2026-01-31'), false);
+assert.equal(matchesDate(dated, '2026-02-01', '2026-02-01'), true);
+assert.equal(matchesDate(bare, '2026-01-01', ''), false);
+
+assert.equal(formatStamp('2026-12-21', true), '2026-12-21');
+assert.match(formatStamp('2026-12-21T12:34:00Z', true), /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
+assert.match(formatStamp('2026-12-21T12:34:00Z', false), /^\d{4}-\d{2}-\d{2}$/);
 
 assert.equal(isEntryName('CVE-2018-4878.md'), true);
 assert.equal(isEntryName('README.md'), false);

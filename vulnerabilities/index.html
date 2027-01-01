@@ -46,6 +46,16 @@
 
         <form class="vuln-search" id="vuln-search-form" role="search">
             <input id="vuln-query" type="search" name="q" aria-label="Buscar vulnerabilidades" placeholder="Buscar por CVE, producto, severidad o etiqueta…" autocomplete="off" spellcheck="false">
+            <div class="vuln-filters">
+                <label class="vuln-filter">
+                    <span>Actualizado desde</span>
+                    <input id="vuln-from" type="date" name="from">
+                </label>
+                <label class="vuln-filter">
+                    <span>Hasta</span>
+                    <input id="vuln-to" type="date" name="to">
+                </label>
+            </div>
         </form>
 
         <p class="vuln-status" id="vuln-status" role="status" aria-live="polite">Cargando vulnerabilidades…</p>

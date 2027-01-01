@@ -6,8 +6,20 @@ cd "$(dirname "$0")"
 # The live page discovers vulnerabilities/*.md through the GitHub API; locally
 # there is no directory index, so generate the list for the dev server.
 python3 - <<'PY'
-import glob, json, os
-files = sorted(os.path.basename(p) for p in glob.glob('vulnerabilities/*.md'))
+import datetime, glob, json, os, subprocess
+files = []
+for path in sorted(glob.glob('vulnerabilities/*.md')):
+    name = os.path.basename(path)
+    try:
+        stamp = subprocess.check_output(
+            ['git', 'log', '-1', '--format=%cI', '--', path],
+            stderr=subprocess.DEVNULL, text=True
+        ).strip()
+    except Exception:
+        stamp = ''
+    if not stamp:
+        stamp = datetime.datetime.fromtimestamp(os.path.getmtime(path), datetime.timezone.utc).isoformat()
+    files.append({'name': name, 'updatedAt': stamp})
 with open('vulnerabilities/index.json', 'w', encoding='utf-8') as fh:
     json.dump(files, fh)
 PY
